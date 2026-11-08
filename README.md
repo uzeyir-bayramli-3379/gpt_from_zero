@@ -5,8 +5,8 @@ A small deep-learning framework built from scratch in pure Python, with the goal
 The idea is to understand the "assembly language" of machine learning. Frameworks like PyTorch hide automatic differentiation, layers and the training loop behind a few lines of code. Building each piece by hand, and checking every gradient numerically, shows what those lines actually do.
 
 **Status: work in progress.** The scalar autograd engine, a multilayer perceptron and the tests are done. The transformer is still ahead (see the roadmap below).
-
-## What's here
+How this was built: I wrote the engine, MLP, training code, and tests myself. The grad_check on its own was written with AI help.
+# What's here
 
 | File | Contents |
 |---|---|
