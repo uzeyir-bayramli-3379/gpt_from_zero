@@ -47,7 +47,7 @@ class V:
         out._backward=_b
         return out
     def relu(self):
-        out=V(max(0,self.data),prev=(self,))
+        out=V(max(0.0,self.data),prev=(self,))
         def _b():
             self.grad += (1.0 if self.data > 0 else 0.0) * out.grad
         out._backward=_b
@@ -145,7 +145,12 @@ def grad_check(params, loss_fn, eps=1e-6):
         worst = max(worst, abs(p.grad - numeric))
     return worst
 
-
+def cross_entropy(logits,ys):
+    m = max(z.data for z in logits)
+    exps = list(V.exp(z-m) for z in logits)
+    S=sum(exps)
+    p=list(e/S for e in exps)
+    return -sum(V.log(p_i)*y for p_i,y in zip(p,ys))
 
 
 

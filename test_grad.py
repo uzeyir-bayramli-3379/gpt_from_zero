@@ -36,8 +36,23 @@ def test_relu_network():
         return sum((model(x)[0] - y) ** 2 for x, y in zip(xs, ys)) * (1 / len(xs))
     check("net relu", model.parameters(), fn)
 
+
+from engine import V, MLP, grad_check, cross_entropy
+
+def test_cross_entropy():
+    zs = [V(2.0), V(1.0), V(0.1)]
+    check("ce", zs, lambda: cross_entropy(zs, [1, 0, 0]))
+
+    zs = [V(2.0), V(1.0), V(0.1)]
+    check("ce wrong", zs, lambda: cross_entropy(zs, [0, 0, 1]))
+
+    zs = [V(1000.0), V(999.0), V(998.0)]
+    check("ce big", zs, lambda: cross_entropy(zs, [0, 1, 0]))
+
+
 if __name__ == "__main__":
     test_ops()
     test_tanh_network()
     test_relu_network()
+    test_cross_entropy()
     print("with thoughts of failure sinking in")
