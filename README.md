@@ -120,7 +120,7 @@ loss: 0.946 -> 0.023
 - [x] Gradient checks for every operation and network
 - [x] XOR training
 - [x] Softmax and cross-entropy loss
-- [ ] Classifier on real data (hand-gesture landmarks)
+- [x] Classifier on real data (hand-gesture landmarks)
 - [ ] Tensor version of the engine on NumPy (matrix multiply, broadcasting, reshape)
 - [ ] `Embedding`, `LayerNorm`, GELU, Adam
 - [ ] Causal self-attention and a transformer block
