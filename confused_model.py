@@ -48,7 +48,7 @@ def acc(mtx):
 
 if __name__ == '__main__':
     path='params_63-16-3_lr0.1_decay0.995_seed0_400steps.json'
-    size=[63,64,3]
+    size=[63,16,3]
     act='relu'
     model=load_model(path,size,act)
     data,true=load_csv('test_camera.csv')

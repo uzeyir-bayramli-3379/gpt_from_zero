@@ -38,7 +38,7 @@ if __name__ == '__main__':
         ax2.set_title("Full Train_Data Loss")   
         ax2.legend()
 
-        for step in range(10):
+        for step in range(400):
             if step % eval_every == 0:  
                 full_loss=sum(cross_entropy(model(x), y) for x, y in train) * (1 / len(train)) 
                 full_steps.append(step)
