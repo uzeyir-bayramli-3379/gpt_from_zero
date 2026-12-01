@@ -21,11 +21,11 @@ The idea is to understand the "assembly language" of machine learning. Framework
 
 | File | Contents |
 |---|---|
-| `excavator.py` | `load_csv`: reads a landmark CSV into feature lists and integer labels |
-| `groupwork.py` | Groups rows by class, one-hot encodes the labels and makes the per-class 80/20 block split (`preparation_pipe`) |
-| `batching_test.py` | Mini-batch training with learning-rate decay, live plots of the batch loss and the full training loss, saves the weights as JSON |
-| `confused_model.py` | `load_model` (rebuilds an MLP and loads saved weights, with a size check), confusion matrix, precision, recall, F1 and accuracy |
-| `model_usage_real_time.py` | Live webcam demo: MediaPipe landmarks → the same preprocessing → the trained MLP; keys `0`/`1`/`2` save the current frame with its true label to `test_camera.csv` |
+| `csv_loader.py` | `load_csv`: reads a landmark CSV into feature lists and integer labels |
+| `train_test_splitter.py` | Groups rows by class, one-hot encodes the labels and makes the per-class 80/20 block split (`preparation_pipe`) |
+| `training_on_batches.py` | Mini-batch training with learning-rate decay, live plots of the batch loss and the full training loss, saves the weights as JSON |
+| `confusion_matrix_metrics.py` | `load_model` (rebuilds an MLP and loads saved weights, with a size check), confusion matrix, precision, recall, F1 and accuracy |
+| `use_model_with_camera.py` | Live webcam demo: MediaPipe landmarks → the same preprocessing → the trained MLP; keys `0`/`1`/`2` save the current frame with its true label to `test_camera.csv` |
 | `params_63-16-3_lr0.1_decay0.995_seed0_400steps.json` | The trained model's 1075 weights |
 | `vulcan_gesture_data.csv` | Training data: 1207 frames, 63 landmark features plus a label |
 | `test_camera.csv` | A separate live test session: 712 labelled frames |
@@ -50,9 +50,9 @@ python test_grad.py     # runs all gradient checks (raises an error if one fails
 The hand-pose scripts use extra libraries only around the engine, never for the model's math: `matplotlib` for the training plots, and `opencv-python`, `numpy` and `mediapipe==0.10.9` for the webcam demo. MediaPipe 0.10.9 needs Python 3.8–3.11; newer MediaPipe releases removed the `mp.solutions` API the demo uses.
 
 ```bash
-python batching_test.py           # trains the classifier and saves its weights
-python confused_model.py          # evaluates the saved model on test_camera.csv
-python model_usage_real_time.py   # live webcam demo (q to quit)
+python training_on_batches.py        # trains the classifier and saves its weights
+python confusion_matrix_metrics.py   # evaluates the saved model on test_camera.csv
+python use_model_with_camera.py      # live webcam demo (q to quit)
 ```
 
 ## What the engine supports

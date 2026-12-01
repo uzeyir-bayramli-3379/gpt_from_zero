@@ -1,4 +1,4 @@
-from excavator import load_csv
+from csv_loader import load_csv
 
 def groupment(xs,ys):
     uniq=sorted(set(ys))

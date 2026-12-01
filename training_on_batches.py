@@ -1,25 +1,29 @@
-from groupwork import preparation_pipe
+from train_test_splitter import preparation_pipe
 import random
 import math
 from engine import MLP,zero_grad,back_loop,change,cross_entropy
 from matplotlib import pyplot as plt
 import json
-random.seed(0)
+rand_seed=0
+random.seed(rand_seed)
 
 
 
 train,test=preparation_pipe('vulcan_gesture_data.csv',0.8)
 nin=len(train[0][0])
 nout=len(train[0][-1])
-model=MLP(nin,[16,nout],'relu')
+inner=16
+model=MLP(nin,[inner,nout],'relu')
 lr=0.1
+init_lr=lr
+decay=0.995
 params=model.parameters()
 batch_losses=[]
 full_losses=[]
 epoch_steps=[]
 full_steps=[]      
 eval_every=25     
-
+steps=400
 if __name__ == '__main__':
     with plt.ion():
         fig,ax=plt.subplots()
@@ -38,7 +42,7 @@ if __name__ == '__main__':
         ax2.set_title("Full Train_Data Loss")   
         ax2.legend()
 
-        for step in range(400):
+        for step in range(steps):
             if step % eval_every == 0:  
                 full_loss=sum(cross_entropy(model(x), y) for x, y in train) * (1 / len(train)) 
                 full_steps.append(step)
@@ -62,9 +66,9 @@ if __name__ == '__main__':
             ax.relim()
             ax.autoscale(axis='x')
             plt.pause(0.1)        
-            lr*=0.995       
+            lr*=decay       
 
     weights=[p.data for p in params]
-    with open('broken_model','w') as f: 
+    with open(f'params_{nin}-{inner}-{nout}_lr{init_lr}_decay{decay}_seed{rand_seed}_{steps}steps.json','w') as f: 
         json.dump(weights,f)
     plt.show()

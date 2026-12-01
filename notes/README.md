@@ -24,7 +24,7 @@ Later corrected:
 
 How true positives, false negatives, false positives and true negatives are read off a 3×3 confusion matrix for one class: the diagonal cell, the rest of its row, the rest of its column, and everything else.
 
-Later corrected (small slips in writing the formulas down; the idea on the page is right, and `confused_model.py` has the working versions):
+Later corrected (small slips in writing the formulas down; the idea on the page is right, and `confusion_matrix_metrics.py` has the working versions):
 - The false-positive sum swaps the indices: as the arrow down column 0 shows, it should run down the column (`mtx[j][i]` over `j`), not along the row.
 - The false-negative line has a misplaced parenthesis; it should be `sum(mtx[i]) - tp`.
 - In the small table on the left, the two cells next to the top-left TP are labelled TN; for class 0 they are false negatives.

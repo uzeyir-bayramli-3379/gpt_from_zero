@@ -1,6 +1,6 @@
 import json
 from engine import MLP
-from excavator import load_csv
+from csv_loader import load_csv
 def load_model(model_name,layer_sizes,act):
     with open(model_name,'r') as f:
         weights=json.load(f)
